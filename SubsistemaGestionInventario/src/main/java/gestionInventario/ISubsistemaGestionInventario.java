@@ -16,7 +16,7 @@ import java.util.List;
 public interface ISubsistemaGestionInventario {
 
     List<MaterialDTO> consultarMaterial();
-    MaterialDTO consultarMaterial(String nombre);
+    List<MaterialDTO> consultarMaterial(String nombre);
     boolean actualizarCantidad(MaterialDTO material, int cantidad);
     boolean validarMaterialDisponible(MaterialDTO material, int cantidad);
     

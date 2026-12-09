@@ -30,7 +30,7 @@ public class ControlInventario {
        return materialBO.consultarMateriales(); 
     }
     
-    public MaterialDTO consultarMaterial(String nombre) {
+    public List<MaterialDTO> consultarMaterial(String nombre) {
         return materialBO.consultarMaterial(nombre); 
     }
     

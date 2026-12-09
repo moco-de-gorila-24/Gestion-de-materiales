@@ -32,7 +32,7 @@ public class GestionInventarioFachada implements ISubsistemaGestionInventario  {
     }
 
     @Override
-    public MaterialDTO consultarMaterial(String nombre) {
+    public List<MaterialDTO> consultarMaterial(String nombre) {
         return controlInventario.consultarMaterial(nombre);
     }
     

@@ -14,6 +14,7 @@ import java.util.List;
  */
 public interface IMaterialDAO {
     Material consultarMaterial(String nombre) throws PersistenciaException;
+    List<Material> consultarMateriales(String nombre) throws PersistenciaException;
     List<Material> consultarMateriales() throws PersistenciaException;
     Material consultarMaterialPorId(int idMaterial) throws PersistenciaException;
     void restarCantidad(Material material, int cantidad) throws PersistenciaException;

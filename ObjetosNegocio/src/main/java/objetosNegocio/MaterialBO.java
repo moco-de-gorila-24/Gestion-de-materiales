@@ -11,6 +11,8 @@ import dtos.MaterialDTO;
 import excepciones.NegocioException;
 import excepciones.PersistenciaException;
 import interfaces.IMaterialBO;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -49,9 +51,10 @@ public class MaterialBO implements IMaterialBO {
      * @return el material que coincida con el nombre buscado.
      */
     @Override
-    public MaterialDTO consultarMaterial(String nombre) {
-        try { 
-            return MaterialAdaptador.convertirADTO(materialDAO.consultarMaterial(nombre));
+    public List<MaterialDTO> consultarMaterial(String nombre) {
+        try {
+            List<MaterialDTO> materiales = MaterialAdaptador.listaDTOS(materialDAO.consultarMateriales(nombre));
+            return materiales;
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());
         }

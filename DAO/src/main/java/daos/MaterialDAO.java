@@ -8,6 +8,8 @@ import Entidades.Material;
 import almacen.Almacen;
 import excepciones.PersistenciaException;
 import interfaces.IMaterialDAO;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -38,6 +40,13 @@ public class MaterialDAO implements IMaterialDAO {
         }
         
         return materialConsultado;       
+    }
+
+    @Override
+    public List<Material> consultarMateriales(String nombre) throws PersistenciaException {
+        List<Material> materiales = Almacen.buscarMateriales(nombre);
+
+        return materiales;
     }
 
     @Override

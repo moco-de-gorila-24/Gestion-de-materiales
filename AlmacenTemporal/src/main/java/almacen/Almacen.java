@@ -103,6 +103,23 @@ public class Almacen {
         }
         return null;
     }
+
+    public static List<Material> buscarMateriales(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
+
+        List<Material> materiales = new ArrayList<>();
+        String filtro = nombre.toLowerCase();
+
+        for (Material material : obtenerMateriales()) {
+            if (material.getNombre() != null
+                    && material.getNombre().toLowerCase().contains(filtro)) {
+                materiales.add(material);
+            }
+        }
+        return materiales;
+    }
         
     
     public static Material buscarMaterialPorId(int id){

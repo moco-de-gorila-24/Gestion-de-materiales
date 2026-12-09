@@ -141,14 +141,21 @@ public class Navegador {
     }
 
     public void buscarProductos(JPanel panelDestino, String nombre){
-        MaterialDTO materialEncontrado = subsistemaInventario.consultarMaterial(nombre);
-        if(materialEncontrado == null){
+        List<MaterialDTO> materiales = subsistemaInventario.consultarMaterial(nombre);
+        if(materiales == null){
             JOptionPane.showMessageDialog(null,"Producto no encontrado");
         }
         panelDestino.removeAll();
-        PanelProducto productoEncontrado = new PanelProducto(this);
-        productoEncontrado.setMaterial(materialEncontrado);
-        panelDestino.add(productoEncontrado);
+
+        for (int i = 0; i < materiales.size(); i++) {
+            PanelProducto productoEncontrado = new PanelProducto(this);
+            productoEncontrado.setMaterial(materiales.get(i));
+            panelDestino.add(productoEncontrado);
+
+        }
+        System.out.println("Materiales: " + materiales.size());
+        System.out.println("Componentes en panel: " + panelDestino.getComponentCount());
+        System.out.println("Layout: " + panelDestino.getLayout());
         panelDestino.revalidate();
         panelDestino.repaint();
     }
