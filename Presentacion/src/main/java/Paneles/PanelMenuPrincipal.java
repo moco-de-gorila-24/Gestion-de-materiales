@@ -25,11 +25,15 @@ public class PanelMenuPrincipal extends JPanel {
         
         Button botonReposicion = new Button("Gestionar Reposición");
         botonReposicion.setPreferredSize(new Dimension(200, 45));
+
+        Button botonDevolverMateriales = new Button("Devolver materiales");
+        botonDevolverMateriales.setPreferredSize(new Dimension(200, 45));
         
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         panelBotones.setOpaque(false);
         panelBotones.add(button);
         panelBotones.add(botonReposicion);
+        panelBotones.add(botonDevolverMateriales);
 
         JLabel labelTitulo = new JLabel("Menu Principal", SwingConstants.CENTER);
         labelTitulo.setFont(new Font("Arial", Font.BOLD, 45));
@@ -56,6 +60,13 @@ public class PanelMenuPrincipal extends JPanel {
         
         botonReposicion.addActionListener(e -> {
             navegador.mostrarPanelGestionReposicion();
+        });
+
+        botonDevolverMateriales.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                navegador.mostrarDialogBuscarPedido();
+            }
         });
     }
 

@@ -34,6 +34,8 @@ public class Navegador {
     PanelPaquete panelPaquete;
     PanelGestionReposicion panelGestionReposicion;
     private JPanel contenedorCarrito;
+    private DialogBuscarPedido dialogBuscarPedido;
+    private PanelMaterialesDevolver panelMaterialesDevolver;
     
     private final ISubsistemaGestionInventario subsistemaInventario = new GestionInventarioFachada();
     private final ISubsistemaCrearPedido subsistemaCrearPedido = new CrearPedidoFachada();
@@ -527,4 +529,18 @@ public class Navegador {
     //public List<SolicitudReposicionDTO> consultarSolicitudesReposicion() {
      //   return subsistemaInventario.consultarSolicitudesReposicion();
    // }
+
+    public void mostrarDialogBuscarPedido() {
+        if(dialogBuscarPedido == null){
+            dialogBuscarPedido = new DialogBuscarPedido(framePrincipal,this);
+        }
+        dialogBuscarPedido.setVisible(true);
+    }
+
+    public void mostrarPanelMaterialesDevolver(){
+        if(panelMaterialesDevolver == null){
+            panelMaterialesDevolver = new PanelMaterialesDevolver(this);
+        }
+        cambiarPanel(panelMaterialesDevolver);
+    }
 }
