@@ -1,0 +1,139 @@
+package Paneles;
+
+import control.Navegador;
+
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+
+public class PanelVerificarCondiciones extends JPanel {
+    private final Navegador navegador;
+
+    private static final Color FONDO = new Color(0x73, 0x73, 0x73);
+    private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
+    private static final Color VERDE = new Color(0x8C, 0xB9, 0x8F);
+    private static final Color VERDE_BORDE = new Color(0x4F, 0x8A, 0x55);
+
+    private final JComboBox<String> cmbMotivo = new JComboBox<>(new String[]{
+             "Material dañado", "Material equivocado", "Cantidad incorrecta"
+    });
+    private final JTextField txtCondicion = new JTextField();
+    private final JButton btnRegresar = crearBoton("regresar", TEXTO, Color.WHITE, TEXTO);
+    private final JButton btnConfirmar = crearBoton("confirmar", VERDE, TEXTO, VERDE_BORDE);
+
+
+    public PanelVerificarCondiciones(Navegador navegador) {
+        this.navegador = navegador;
+        initComponents();
+    }
+
+    private void initComponents() {
+        setLayout(new BorderLayout(0, 20));
+        setBackground(FONDO);
+        setBorder(BorderFactory.createEmptyBorder(20, 40, 25, 40));
+        setPreferredSize(new Dimension(750, 480));
+
+        JLabel lblTitulo = new JLabel("Verificar condiciones", SwingConstants.CENTER);
+        lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 40));
+        lblTitulo.setForeground(TEXTO);
+        add(lblTitulo, BorderLayout.NORTH);
+
+        JPanel form = new JPanel(new GridBagLayout());
+        form.setOpaque(false);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(15, 10, 15, 10);
+        gbc.anchor = GridBagConstraints.WEST;
+
+        gbc.gridx = 0; gbc.gridy = 0;
+        form.add(crearEtiqueta("motivo de devolucion"), gbc);
+
+        configurarCombo();
+        gbc.gridx = 1;
+        form.add(cmbMotivo, gbc);
+
+        gbc.gridx = 0; gbc.gridy = 1;
+        form.add(crearEtiqueta("Condicion del material"), gbc);
+
+        txtCondicion.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        txtCondicion.setPreferredSize(new Dimension(280, 38));
+        txtCondicion.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+        gbc.gridx = 1;
+        form.add(txtCondicion, gbc);
+
+        JPanel centro = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 30));
+        centro.setOpaque(false);
+        centro.add(form);
+        add(centro, BorderLayout.CENTER);
+
+        JPanel sur = new JPanel(new BorderLayout());
+        sur.setOpaque(false);
+        sur.add(btnRegresar, BorderLayout.WEST);
+        sur.add(btnConfirmar, BorderLayout.EAST);
+        add(sur, BorderLayout.SOUTH);
+    }
+
+    private void configurarCombo() {
+        cmbMotivo.setOpaque(false);
+        cmbMotivo.setUI(new BasicComboBoxUI());
+        cmbMotivo.setBackground(Color.BLACK);
+        cmbMotivo.setForeground(Color.WHITE);
+        cmbMotivo.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        cmbMotivo.setPreferredSize(new Dimension(180, 28));
+        cmbMotivo.setBorder(BorderFactory.createLineBorder(TEXTO));
+        cmbMotivo.setFocusable(false);
+        cmbMotivo.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setBackground(isSelected ? new Color(0x4A, 0x4A, 0x4A) : TEXTO);
+                setForeground(Color.WHITE);
+                setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
+                return this;
+            }
+        });
+    }
+
+    private static JLabel crearEtiqueta(String texto) {
+        JLabel lbl = new JLabel(texto);
+        lbl.setFont(new Font("SansSerif", Font.PLAIN, 24));
+        lbl.setForeground(TEXTO);
+        return lbl;
+    }
+
+    private static JButton crearBoton(String texto, Color fondo, Color colorTexto, Color borde) {
+        JButton boton = new JButton(texto);
+        boton.setUI(new BasicButtonUI()); // respeta colores en cualquier Look and Feel
+        boton.setBackground(fondo);
+        boton.setForeground(colorTexto);
+        boton.setFont(new Font("SansSerif", Font.PLAIN, 16));
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setBorder(BorderFactory.createLineBorder(borde));
+        boton.setPreferredSize(new Dimension(150, 40));
+        boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        return boton;
+    }
+
+    public String getMotivo() {
+        return cmbMotivo.getSelectedIndex() == 0 ? null : (String) cmbMotivo.getSelectedItem();
+    }
+
+    public String getCondicion() {
+        return txtCondicion.getText().trim();
+    }
+
+    public JComboBox<String> getCmbMotivo() {
+        return cmbMotivo;
+    }
+
+    public JButton getBtnRegresar() {
+        return btnRegresar;
+    }
+
+    public JButton getBtnConfirmar() {
+        return btnConfirmar;
+    }
+
+}

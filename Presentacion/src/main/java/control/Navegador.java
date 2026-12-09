@@ -36,6 +36,7 @@ public class Navegador {
     private JPanel contenedorCarrito;
     private DialogBuscarPedido dialogBuscarPedido;
     private PanelMaterialesDevolver panelMaterialesDevolver;
+    private PanelVerificarCondiciones panelVerificarCondiciones;
     
     private final ISubsistemaGestionInventario subsistemaInventario = new GestionInventarioFachada();
     private final ISubsistemaCrearPedido subsistemaCrearPedido = new CrearPedidoFachada();
@@ -542,5 +543,12 @@ public class Navegador {
             panelMaterialesDevolver = new PanelMaterialesDevolver(this);
         }
         cambiarPanel(panelMaterialesDevolver);
+    }
+
+    public void mostrarPanelVerificarCondiciones(){
+        if(panelVerificarCondiciones == null){
+            panelVerificarCondiciones = new PanelVerificarCondiciones(this);
+        }
+        cambiarPanel(panelVerificarCondiciones);
     }
 }
