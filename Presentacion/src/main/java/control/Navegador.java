@@ -560,10 +560,11 @@ public class Navegador {
         cambiarPanel(panelMaterialesDevolver);
     }
 
-    public void mostrarPanelVerificarCondiciones(){
-        if(panelVerificarCondiciones == null){
+    public void mostrarPanelVerificarCondiciones(DetallePedidoDTO detalle) {
+        if (panelVerificarCondiciones == null) {
             panelVerificarCondiciones = new PanelVerificarCondiciones(this);
         }
+        panelVerificarCondiciones.setDetalle(detalle);
         cambiarPanel(panelVerificarCondiciones);
     }
 
@@ -578,4 +579,9 @@ public class Navegador {
     public void setNumPedidoActual(int num){
         panelMaterialesDevolver.setIdPedidoActual(num);
     }
+
+    public boolean devolverMaterial(MaterialDTO material ,String motivo, String condicion){
+        return subsistemaDevolucion.devolverMaterial(material,motivo, condicion);
+    }
+
 }

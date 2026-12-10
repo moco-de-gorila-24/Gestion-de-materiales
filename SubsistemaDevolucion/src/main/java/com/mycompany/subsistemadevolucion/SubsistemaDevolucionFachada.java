@@ -17,8 +17,14 @@ public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
     }
 
     @Override
-    public boolean devolverMaterial(MaterialDTO materialDTO) {
-        return false;
+    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion) {
+        if(capturarMotivoYCondiciones(motivo, condicion)){
+            return gestorDevolucion.devolverInventario(materialDTO.getIdMaterial(), motivo, condicion);
+
+        }
+        else {
+            return gestorDevolucion.agregarMaterialMerma(materialDTO);
+        }
     }
 
     @Override
@@ -27,7 +33,8 @@ public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
     }
 
     @Override
-    public boolean capturarMotivoYCondiciones(String motivo, String condiciones) {
+    public boolean capturarMotivoYCondiciones(String motivo, String condicion) {
+        gestorDevolucion.validarMotivoYCondicion(motivo, condicion);
         return false;
     }
 

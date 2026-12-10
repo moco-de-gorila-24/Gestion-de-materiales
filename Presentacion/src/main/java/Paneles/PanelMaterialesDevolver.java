@@ -1,6 +1,7 @@
 package Paneles;
 
 import control.Navegador;
+import dtos.DetallePedidoDTO;
 import dtos.PedidoDTO;
 
 import java.awt.*;
@@ -19,6 +20,9 @@ import javax.swing.table.JTableHeader;
 public class PanelMaterialesDevolver extends JPanel {
     private int idPedidoActual = 0;
     private final Navegador navegador;
+    private java.util.List<DetallePedidoDTO> detalles = new ArrayList<>();
+
+
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
 
@@ -137,7 +141,10 @@ public class PanelMaterialesDevolver extends JPanel {
                     boolean marcado = (Boolean) modelo.getValueAt(fila, COL_ACEPTAR);
 
                     if (marcado) {
-                        navegador.mostrarPanelVerificarCondiciones();
+                        DetallePedidoDTO seleccionado = getDetalleSeleccionado(fila);
+                        modelo.setValueAt(false, fila, COL_ACEPTAR);
+                        navegador.mostrarPanelVerificarCondiciones(seleccionado);
+                        System.out.println(seleccionado.getMaterial().getNombre());
                     }
                 }
             }
@@ -146,9 +153,12 @@ public class PanelMaterialesDevolver extends JPanel {
 
     public void cargarPedido(int idPedido) {
         this.idPedidoActual = idPedido;
+        detalles = new ArrayList<>();
         limpiarTabla();
 
         PedidoDTO pedido = navegador.buscarPedido(idPedido);
+
+        detalles = pedido.getDetalles();
         if (pedido == null) {
             JOptionPane.showMessageDialog(this, "El pedido no fue encontrado",
                     "Pedido no encontrado", JOptionPane.ERROR_MESSAGE);
@@ -176,7 +186,14 @@ public class PanelMaterialesDevolver extends JPanel {
         modelo.setRowCount(0);
     }
 
-    /** Devuelve los índices de las filas con el checkbox "Aceptar" marcado. */
+    public DetallePedidoDTO getDetalleSeleccionado(int fila) {
+        if (fila < 0 || fila >= detalles.size()) {
+            return null;
+        }
+        return detalles.get(fila);
+    }
+
+    // Devuelve los índices de las filas con el checkbox "Aceptar" marcado.
     public List<Integer> getFilasAceptadas() {
         List<Integer> filas = new ArrayList<>();
         for (int i = 0; i < modelo.getRowCount(); i++) {

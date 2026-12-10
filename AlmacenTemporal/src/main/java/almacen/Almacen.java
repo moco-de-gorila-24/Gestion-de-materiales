@@ -21,6 +21,8 @@ public class Almacen {
     private static List<Pedido> pedidos = new ArrayList<>();
     private static List<Material> materiales = new ArrayList<>();
     private static List<DetallePedido> detallePedido = new ArrayList<>();
+    private static List<Mermas> mermas = new ArrayList<>();
+    private static List<Devolucion> devoluciones = new ArrayList<>();
 
     //private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
     private static int siguienteIdSolicitudReposicion = 1;
@@ -203,6 +205,23 @@ public class Almacen {
                  return pedidos.get(i);
             }
         }
+        return null;
+    }
+
+    public static boolean agregarAMermas(Mermas merma){
+        if(merma == null){
+            return false;
+        }
+
+        mermas.add(merma);
+        return true;
+    }
+
+    public static Devolucion agregarDevolucion(Devolucion devolucion ){
+        if(devolucion == null){
+            return null;
+        }
+        devoluciones.add(devolucion);
         return null;
     }
 }

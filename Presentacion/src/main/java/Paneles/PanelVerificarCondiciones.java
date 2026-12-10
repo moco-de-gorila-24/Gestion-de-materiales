@@ -1,18 +1,21 @@
 package Paneles;
 
 import control.Navegador;
+import dtos.DetallePedidoDTO;
 import dtos.MaterialDTO;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.InputMismatchException;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
 public class PanelVerificarCondiciones extends JPanel {
     private final Navegador navegador;
-    private MaterialDTO materialDTO;
+    private DetallePedidoDTO detalle;
 
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
@@ -96,9 +99,25 @@ public class PanelVerificarCondiciones extends JPanel {
         btnConfirmar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                try{
+                    if(txtCantidad.getText().isEmpty() || txtCondicion.getText().isEmpty()){
+                        JOptionPane.showMessageDialog(null, "Ambos campos son obligatorios", "campos", JOptionPane.INFORMATION_MESSAGE);
+                        return;
+                    }
+                    else if (!txtCondicion.getText().equalsIgnoreCase("intacto") || txtCondicion.getText().equalsIgnoreCase("sellado")) {
+                        JOptionPane.showMessageDialog(null, "No se puede realizar la devolucion debido a que no cumple con las condiciones necesareas", "campos", JOptionPane.INFORMATION_MESSAGE);
+                        return;
+                    }
+                    navegador
 
+                }
+                catch(InputMismatchException I){
+                    JOptionPane.showMessageDialog(null, "En el apartado de cantidad debe ingresar numeros enteros y en condicion una condicion valida como 'intacto' o 'sellado' ", "campos", JOptionPane.INFORMATION_MESSAGE);
+                }
             }
         });
+
+
     }
 
     private void configurarCombo() {
@@ -158,6 +177,14 @@ public class PanelVerificarCondiciones extends JPanel {
 
     public String getMotivo() {
         return cmbMotivo.getSelectedIndex() == 0 ? null : (String) cmbMotivo.getSelectedItem();
+    }
+
+    public DetallePedidoDTO getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(DetallePedidoDTO detalleActual) {
+        this.detalle = detalleActual;
     }
 
     public String getCondicion() {

@@ -20,18 +20,25 @@ public class GestorDevolucion {
     }
 
     public boolean validarMotivoYCondicion(String motivo, String condiciones){
-        return  false;
+        if(motivo.equalsIgnoreCase("Material dañado") && condiciones.equalsIgnoreCase("sellado") || condiciones.equalsIgnoreCase("intacto")){
+
+            return false;// se va a mermas
+        }
+
+        return true; //se va a inventario
     }
 
     public boolean consultarDevolucion(int num){
         return false;
     }
 
-    public boolean devolverInventario(MaterialDTO materialDTO){
+    public boolean devolverInventario(int idMaterial, String motivo, String condicion){
+        devolucionBO.agregarDevolucion(idMaterial, motivo, condicion);
         return false;
     }
 
     public boolean agregarMaterialMerma(MaterialDTO materialDTO){
+        mermasBO.agregarMaterialMermas(materialDTO);
         return false;
     }
 }
