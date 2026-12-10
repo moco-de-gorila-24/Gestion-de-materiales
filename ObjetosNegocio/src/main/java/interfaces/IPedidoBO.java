@@ -13,4 +13,6 @@ import excepciones.NegocioException;
  */
 public interface IPedidoBO {
     PedidoDTO guardarPedido(PedidoDTO pedido) throws NegocioException;
+
+    PedidoDTO buscarPedido(int idPedido) throws NegocioException;
 }

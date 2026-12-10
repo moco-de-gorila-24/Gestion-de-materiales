@@ -4,15 +4,10 @@
  */
 package almacen;
 
-import Entidades.Cliente;
-import Entidades.DetallePaquete;
-import Entidades.DetallePropuesta;
-import Entidades.Direccion;
-import Entidades.Material;
-import Entidades.Paquete;
-import Entidades.Pedido;
-import Entidades.PropuestaMateriales;
+import Entidades.*;
+
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -25,6 +20,8 @@ public class Almacen {
     private static List<Direccion> direcciones = new ArrayList<>();
     private static List<Pedido> pedidos = new ArrayList<>();
     private static List<Material> materiales = new ArrayList<>();
+    private static List<DetallePedido> detallePedido = new ArrayList<>();
+
     //private static List<SolicitudReposicionDTO> solicitudesReposicion = new ArrayList<>();
     private static int siguienteIdSolicitudReposicion = 1;
     
@@ -37,7 +34,9 @@ public class Almacen {
         materiales.add(new Material(2, "Varilla metalica corrugada 3/8", "cualquiera", 20f, "m", 300, "Varilla"));
         materiales.add(new Material(3, "Bulto de cemento 25kg", "Cemex", 50f, "bulto", 9, "Cemento"));
         materiales.add(new Material(4, "Bulto de cemento 25kg", "PANAM", 48f, "bulto", 40, "Cemento"));
-        
+        detallePedido.add(new DetallePedido(materiales.getFirst(), 50, materiales.getFirst().getPrecioUnitario(), 600));
+        detallePedido.add(new DetallePedido(materiales.get(2), 10, materiales.get(2).getPrecioUnitario(), 500));
+        pedidos.add(new Pedido(1, "Domicilio", new Date(), "Entregado", 1200.00f, clientes.getFirst(), detallePedido, direcciones.getFirst()));
     }
     
     public static Cliente obtenerCliente() {
@@ -192,6 +191,19 @@ public class Almacen {
         pedido.setIdPedido(id);
         pedidos.add(pedido);
         return pedido;
+    }
+
+    public static Pedido buscarPedido(int numPedido){
+        if(numPedido < 0){
+            return null;
+        }
+
+        for (int i = 0; i < pedidos.size(); i++) {
+            if(pedidos.get(i).getIdPedido() == numPedido){
+                 return pedidos.get(i);
+            }
+        }
+        return null;
     }
 }
     

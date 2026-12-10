@@ -37,4 +37,10 @@ public class PedidoDAO implements IPedidoDAO {
         return almacenado;
     }
 
+    @Override
+    public Pedido buscarPedido(int idPedido) throws PersistenciaException {
+        Pedido pedido = Almacen.buscarPedido(idPedido);
+        return pedido;
+    }
+
 }

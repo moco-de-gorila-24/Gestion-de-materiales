@@ -8,14 +8,22 @@ import dtos.PedidoDTO;
 import java.util.List;
 
 public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
+    GestorPedidoIndividual gestorPedido;
+    GestorDevolucion gestorDevolucion;
+
+    public SubsistemaDevolucionFachada(){
+        gestorPedido = new GestorPedidoIndividual();
+        gestorDevolucion = new GestorDevolucion();
+    }
+
     @Override
     public boolean devolverMaterial(MaterialDTO materialDTO) {
         return false;
     }
 
     @Override
-    public PedidoDTO buscarPedido(int num) {
-        return null;
+    public PedidoDTO buscarPedido(int idPedido) {
+        return gestorPedido.buscarPedido(idPedido);
     }
 
     @Override

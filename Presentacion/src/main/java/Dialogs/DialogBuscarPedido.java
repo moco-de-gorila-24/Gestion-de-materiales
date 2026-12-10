@@ -1,6 +1,7 @@
 package Dialogs;
 
 import control.Navegador;
+import dtos.PedidoDTO;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -81,12 +82,25 @@ public class DialogBuscarPedido extends JDialog {
         btnConfirmar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(!txtNumPedido.getText().isEmpty()){
-                    navegador.mostrarPanelMaterialesDevolver();
-                    txtNumPedido.setText("");
-                    dispose();
+                if(txtNumPedido.getText().isEmpty()){
+                    JOptionPane.showMessageDialog(null, "Debe escribir el id del pedido", "Solo id del pedido", JOptionPane.INFORMATION_MESSAGE);
                 }
+                try{
+                    PedidoDTO pedido = navegador.buscarPedido(Integer.parseInt(txtNumPedido.getText()));
 
+                    if(pedido == null){
+                        JOptionPane.showMessageDialog(null, "El pedido no fue encontrado", "peido no encontrado", JOptionPane.ERROR_MESSAGE);
+                    }
+                    else {
+                        navegador.mostrarPanelMaterialesDevolver();
+                        txtNumPedido.setText("");
+                        dispose();
+
+                    }
+                }
+                catch(NumberFormatException n){
+                    JOptionPane.showMessageDialog(null, "Debe ingresar solo numeros" + n.getMessage(), "comprobar formato", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
     }

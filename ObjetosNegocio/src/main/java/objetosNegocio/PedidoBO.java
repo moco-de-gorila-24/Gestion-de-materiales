@@ -41,5 +41,16 @@ public class PedidoBO implements IPedidoBO {
             throw new NegocioException(e.getMessage());
         }
     }
-    
+
+    @Override
+    public PedidoDTO buscarPedido(int idPedido) throws NegocioException {
+        try{
+            Pedido pedido = pedidoDAO.buscarPedido(idPedido);
+            return PedidoAdaptador.convertirADTO(pedido);
+        }
+        catch (PersistenciaException e){
+            throw new NegocioException(e.getMessage());
+        }
+    }
+
 }

@@ -3,6 +3,8 @@ package control;
 import Dialogs.*;
 import FramePrincipal.FramePrincipal;
 import Paneles.*;
+import com.mycompany.subsistemadevolucion.SubsistemaDevolucionFachada;
+import com.mycompany.subsistemadevolucion.interfaces.ISubsistemaDevolucion;
 import dtos.*;
 import utilerias.*;
 import javax.swing.*;
@@ -40,6 +42,7 @@ public class Navegador {
     
     private final ISubsistemaGestionInventario subsistemaInventario = new GestionInventarioFachada();
     private final ISubsistemaCrearPedido subsistemaCrearPedido = new CrearPedidoFachada();
+    private final ISubsistemaDevolucion subsistemaDevolucion = new SubsistemaDevolucionFachada();
     
     public void cambiarPanel(JPanel panel) {
         framePrincipal.setContentPane(panel);
@@ -153,9 +156,6 @@ public class Navegador {
             panelDestino.add(productoEncontrado);
 
         }
-        System.out.println("Materiales: " + materiales.size());
-        System.out.println("Componentes en panel: " + panelDestino.getComponentCount());
-        System.out.println("Layout: " + panelDestino.getLayout());
         panelDestino.revalidate();
         panelDestino.repaint();
     }
@@ -557,5 +557,9 @@ public class Navegador {
             panelVerificarCondiciones = new PanelVerificarCondiciones(this);
         }
         cambiarPanel(panelVerificarCondiciones);
+    }
+
+    public PedidoDTO buscarPedido(int idPedido){
+        return subsistemaDevolucion.buscarPedido(idPedido);
     }
 }
