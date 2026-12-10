@@ -15,7 +15,7 @@ import javax.swing.plaf.basic.BasicComboBoxUI;
 
 public class PanelVerificarCondiciones extends JPanel {
     private final Navegador navegador;
-    private DetallePedidoDTO detalle;
+    private static DetallePedidoDTO detalle;
 
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
@@ -108,7 +108,14 @@ public class PanelVerificarCondiciones extends JPanel {
                         JOptionPane.showMessageDialog(null, "No se puede realizar la devolucion debido a que no cumple con las condiciones necesareas", "campos", JOptionPane.INFORMATION_MESSAGE);
                         return;
                     }
-                    navegador
+
+                    String motivo = cmbMotivo.getSelectedItem().toString();
+                    if (!navegador.devolverMaterial(getDetalle().getMaterial(), motivo, txtCondicion.getText(), Integer.parseInt(txtCantidad.getText()))) {
+                        JOptionPane.showMessageDialog(null, "Su devolucion fue aceptada pero se mandara a mermas");
+                    }
+                    else {
+                        JOptionPane.showConfirmDialog(null, "Su devolucion se realizo con exito");
+                    }
 
                 }
                 catch(InputMismatchException I){

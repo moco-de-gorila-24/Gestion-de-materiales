@@ -580,8 +580,8 @@ public class Navegador {
         panelMaterialesDevolver.setIdPedidoActual(num);
     }
 
-    public boolean devolverMaterial(MaterialDTO material ,String motivo, String condicion){
-        return subsistemaDevolucion.devolverMaterial(material,motivo, condicion);
+    public boolean devolverMaterial(MaterialDTO material ,String motivo, String condicion, int cantidad){
+        return subsistemaDevolucion.devolverMaterial(material,motivo, condicion, cantidad);
     }
 
 }

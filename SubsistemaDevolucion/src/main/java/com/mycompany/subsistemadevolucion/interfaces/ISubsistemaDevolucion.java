@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ISubsistemaDevolucion {
 
-    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion);
+    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion, int cantidad);
 
     public PedidoDTO buscarPedido(int num);
 

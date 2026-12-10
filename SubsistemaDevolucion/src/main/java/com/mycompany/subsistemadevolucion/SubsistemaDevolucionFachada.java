@@ -17,10 +17,9 @@ public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
     }
 
     @Override
-    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion) {
+    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion, int cantidad) {
         if(capturarMotivoYCondiciones(motivo, condicion)){
             return gestorDevolucion.devolverInventario(materialDTO.getIdMaterial(), motivo, condicion);
-
         }
         else {
             return gestorDevolucion.agregarMaterialMerma(materialDTO);

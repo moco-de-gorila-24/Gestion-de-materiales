@@ -6,6 +6,11 @@ public class Mermas {
     public Mermas() {
     }
 
+    public Mermas(int idMermas, Material material) {
+        this.idMermas = idMermas;
+        this.material = material;
+    }
+
     public Mermas(int idMaterial) {
         this.idMermas = idMaterial;
     }
