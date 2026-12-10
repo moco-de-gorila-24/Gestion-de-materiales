@@ -1,14 +1,18 @@
 package Paneles;
 
 import control.Navegador;
+import dtos.MaterialDTO;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
 public class PanelVerificarCondiciones extends JPanel {
     private final Navegador navegador;
+    private MaterialDTO materialDTO;
 
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
@@ -19,6 +23,7 @@ public class PanelVerificarCondiciones extends JPanel {
              "Material dañado", "Material equivocado", "Cantidad incorrecta"
     });
     private final JTextField txtCondicion = new JTextField();
+    private final JTextField txtCantidad = new JTextField();
     private final JButton btnRegresar = crearBoton("regresar", TEXTO, Color.WHITE, TEXTO);
     private final JButton btnConfirmar = crearBoton("confirmar", VERDE, TEXTO, VERDE_BORDE);
 
@@ -61,6 +66,15 @@ public class PanelVerificarCondiciones extends JPanel {
         gbc.gridx = 1;
         form.add(txtCondicion, gbc);
 
+        gbc.gridx = 0; gbc.gridy = 2;
+        form.add(crearEtiqueta("Cantidad a devolver"), gbc);
+
+        txtCantidad.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        txtCantidad.setPreferredSize(new Dimension(280, 38));
+        txtCantidad.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+        gbc.gridx = 1;
+        form.add(txtCantidad, gbc);
+
         JPanel centro = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 30));
         centro.setOpaque(false);
         centro.add(form);
@@ -71,6 +85,20 @@ public class PanelVerificarCondiciones extends JPanel {
         sur.add(btnRegresar, BorderLayout.WEST);
         sur.add(btnConfirmar, BorderLayout.EAST);
         add(sur, BorderLayout.SOUTH);
+
+        btnRegresar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                navegador.mostrarPanelMaterialesDevolver();
+            }
+        });
+
+        btnConfirmar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            }
+        });
     }
 
     private void configurarCombo() {
@@ -114,6 +142,18 @@ public class PanelVerificarCondiciones extends JPanel {
         boton.setPreferredSize(new Dimension(150, 40));
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return boton;
+    }
+
+    public String getCantidadTexto() {
+        return txtCantidad.getText().trim();
+    }
+
+    public int getCantidad() {
+        String texto = txtCantidad.getText().trim();
+        if (!texto.matches("\\d{1,9}")) {
+            return -1;
+        }
+        return Integer.parseInt(texto);
     }
 
     public String getMotivo() {

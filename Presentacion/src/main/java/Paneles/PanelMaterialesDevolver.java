@@ -1,6 +1,7 @@
 package Paneles;
 
 import control.Navegador;
+import dtos.PedidoDTO;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,37 +9,40 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
 public class PanelMaterialesDevolver extends JPanel {
+    private int idPedidoActual = 0;
     private final Navegador navegador;
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
 
     private static final String[] COLUMNAS = {
-            "Modalidad", "Material", "Cantidad", "Unidad", "Precio", "Importe", "Envio", "Aceptar"
+            "Modalidad", "Material", "Cantidad", "Unidad", "Precio", "Importe", "Aceptar"
     };
-    private static final int COL_ACEPTAR = 7;
+    private static final int COL_ACEPTAR = 6;
 
     private final DefaultTableModel modelo;
     private final JTable tabla;
     private final JButton btnRegresar = new JButton("regresar");
 
     public PanelMaterialesDevolver(Navegador navegador) {
+
         this.navegador = navegador;
         modelo = new DefaultTableModel(COLUMNAS, 0) {
             @Override
             public Class<?> getColumnClass(int columna) {
-                // Boolean -> Swing dibuja un JCheckBox automáticamente
                 return columna == COL_ACEPTAR ? Boolean.class : String.class;
             }
 
             @Override
             public boolean isCellEditable(int fila, int columna) {
-                return columna == COL_ACEPTAR; // solo se puede marcar el checkbox
+                return columna == COL_ACEPTAR;
             }
         };
         tabla = new JTable(modelo);
@@ -108,7 +112,6 @@ public class PanelMaterialesDevolver extends JPanel {
         tabla.setFillsViewportHeight(true);
         tabla.getTableHeader().setReorderingAllowed(false);
 
-        // Encabezado blanco y sin negritas, como en el diseño
         JTableHeader header = tabla.getTableHeader();
         header.setPreferredSize(new Dimension(0, 55));
         DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer();
@@ -120,26 +123,53 @@ public class PanelMaterialesDevolver extends JPanel {
         headerRenderer.setBorder(BorderFactory.createEmptyBorder(5, 5, 0, 0));
         header.setDefaultRenderer(headerRenderer);
 
-        // Celdas de texto con un poco de margen, alineadas arriba
         DefaultTableCellRenderer celdaRenderer = new DefaultTableCellRenderer();
         celdaRenderer.setVerticalAlignment(SwingConstants.TOP);
         celdaRenderer.setBorder(BorderFactory.createEmptyBorder(5, 5, 0, 0));
         tabla.setDefaultRenderer(String.class, celdaRenderer);
 
-        // Anchos de columna
-        int[] anchos = {90, 90, 85, 80, 80, 90, 80, 70};
-        for (int i = 0; i < anchos.length; i++) {
-            tabla.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
-        }
+        agregarFila("Domicilio", "Cemento", "10", "sacos", "$50.00", "$500.00");
+        modelo.addTableModelListener(new TableModelListener() {
+            @Override
+            public void tableChanged(TableModelEvent e) {
+                if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == COL_ACEPTAR) {
+                    int fila = e.getFirstRow();
+                    boolean marcado = (Boolean) modelo.getValueAt(fila, COL_ACEPTAR);
 
-//        agregarFila("Domicilio", "Block", "50", "piezas", "$12.00", "$600.00", "$100.00");
-//        agregarFila("Domicilio", "Cemento", "10", "sacos", "$50.00", "$500.00", "$100.00");
+                    if (marcado) {
+                        navegador.mostrarPanelVerificarCondiciones();
+                    }
+                }
+            }
+        });
     }
 
-    public void agregarFila(String modalidad, String material, String cantidad,
-                            String unidad, String precio, String importe, String envio) {
+    public void cargarPedido(int idPedido) {
+        this.idPedidoActual = idPedido;
+        limpiarTabla();
+
+        PedidoDTO pedido = navegador.buscarPedido(idPedido);
+        if (pedido == null) {
+            JOptionPane.showMessageDialog(this, "El pedido no fue encontrado",
+                    "Pedido no encontrado", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        navegador.cargarMaterialesPedido(pedido);
+
+        for (var detalle : pedido.getDetalles()) {
+            agregarFila(pedido.getFormaSuministro(),
+                    detalle.getMaterial().getNombre(),
+                    String.valueOf(detalle.getCantidad()),
+                    String.valueOf(detalle.getMaterial().getTipo()),
+                    String.valueOf(detalle.getPrecioUnitario()),
+                    String.valueOf(detalle.getImporte()));
+        }
+    }
+
+    public void agregarFila(String modalidad, String material, String cantidad, String unidad, String precio, String importe) {
         modelo.addRow(new Object[]{modalidad, material, cantidad, unidad,
-                precio, importe, envio, Boolean.FALSE});
+                precio, importe});
     }
 
     public void limpiarTabla() {
@@ -163,5 +193,13 @@ public class PanelMaterialesDevolver extends JPanel {
 
     public JButton getBtnRegresar() {
         return btnRegresar;
+    }
+
+    public int getIdPedidoActual() {
+        return idPedidoActual;
+    }
+
+    public void setIdPedidoActual(int idPedidoActual) {
+        this.idPedidoActual = idPedidoActual;
     }
 }

@@ -545,6 +545,14 @@ public class Navegador {
         dialogBuscarPedido.setVisible(true);
     }
 
+    public void mostrarPanelMaterialesDevolver(int idMaterial){
+        if(panelMaterialesDevolver == null){
+            panelMaterialesDevolver = new PanelMaterialesDevolver(this);
+        }
+        cambiarPanel(panelMaterialesDevolver);
+        panelMaterialesDevolver.cargarPedido(idMaterial);
+    }
+
     public void mostrarPanelMaterialesDevolver(){
         if(panelMaterialesDevolver == null){
             panelMaterialesDevolver = new PanelMaterialesDevolver(this);
@@ -561,5 +569,13 @@ public class Navegador {
 
     public PedidoDTO buscarPedido(int idPedido){
         return subsistemaDevolucion.buscarPedido(idPedido);
+    }
+
+    public List<DetallePedidoDTO> cargarMaterialesPedido(PedidoDTO pedido){
+        return subsistemaDevolucion.cargarMateriales(pedido);
+    }
+
+    public void setNumPedidoActual(int num){
+        panelMaterialesDevolver.setIdPedidoActual(num);
     }
 }

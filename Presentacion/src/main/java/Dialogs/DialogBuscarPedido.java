@@ -84,18 +84,20 @@ public class DialogBuscarPedido extends JDialog {
             public void actionPerformed(ActionEvent e) {
                 if(txtNumPedido.getText().isEmpty()){
                     JOptionPane.showMessageDialog(null, "Debe escribir el id del pedido", "Solo id del pedido", JOptionPane.INFORMATION_MESSAGE);
+                    return;
                 }
                 try{
                     PedidoDTO pedido = navegador.buscarPedido(Integer.parseInt(txtNumPedido.getText()));
 
                     if(pedido == null){
                         JOptionPane.showMessageDialog(null, "El pedido no fue encontrado", "peido no encontrado", JOptionPane.ERROR_MESSAGE);
+                        return;
                     }
                     else {
-                        navegador.mostrarPanelMaterialesDevolver();
+                        navegador.mostrarPanelMaterialesDevolver(Integer.parseInt(txtNumPedido.getText()));
                         txtNumPedido.setText("");
                         dispose();
-
+                        return;
                     }
                 }
                 catch(NumberFormatException n){

@@ -33,6 +33,6 @@ public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
 
     @Override
     public List<DetallePedidoDTO> cargarMateriales(PedidoDTO pedidoDTO) {
-        return List.of();
+        return gestorPedido.cargarMateriale(pedidoDTO);
     }
 }

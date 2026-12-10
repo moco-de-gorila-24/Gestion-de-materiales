@@ -1,5 +1,6 @@
 package com.mycompany.subsistemadevolucion;
 
+import dtos.DetallePedidoDTO;
 import dtos.MaterialDTO;
 import dtos.PedidoDTO;
 import interfaces.IMaterialBO;
@@ -52,8 +53,9 @@ public class GestorPedidoIndividual {
         return null;
     }
 
-    public List<MaterialDTO> cargarMateriale(PedidoDTO Pedido){
-        return null;
+    public List<DetallePedidoDTO> cargarMateriale(PedidoDTO pedido){
+
+        return pedido.getDetalles();
     }
 
     public boolean cambiarEstadoPedido(){
