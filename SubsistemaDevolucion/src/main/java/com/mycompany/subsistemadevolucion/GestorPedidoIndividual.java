@@ -61,10 +61,6 @@ public class GestorPedidoIndividual {
         return pedido;
     }
 
-    public MaterialDTO seleccionarMaterial(MaterialDTO materialDTO){
-        return null;
-    }
-
     public List<DetallePedidoDTO> cargarMateriale(PedidoDTO pedido) throws NegocioException {
         if(pedido == null){
             throw new NegocioException("No hay un pedido seleccionado.");
@@ -75,7 +71,4 @@ public class GestorPedidoIndividual {
         return pedido.getDetalles();
     }
 
-    public boolean cambiarEstadoPedido(){
-        return false;
-    }
 }

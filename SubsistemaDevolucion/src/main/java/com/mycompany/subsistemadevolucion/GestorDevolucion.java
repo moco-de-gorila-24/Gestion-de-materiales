@@ -29,10 +29,7 @@ public class GestorDevolucion {
         this.pedidoBO = PedidoBO.getInstance();
     }
 
-    public MaterialDTO seleccionarMaterial(MaterialDTO materialDTO){
-        return null;
-    }
-
+    //este decide a donde mandarlo
     public boolean validarMotivoYCondicion(PedidoDTO pedidoDTO, MaterialDTO materialDTO, String motivo, String condiciones, int cantidad) throws NegocioException {
         validarDatosDevolucion(pedidoDTO, materialDTO, motivo, condiciones, cantidad);
 
@@ -52,9 +49,7 @@ public class GestorDevolucion {
         }
     }
 
-    /**
-     * Valida los datos de la devolucion antes de modificar inventario, mermas o pedido.
-     */
+    //este solo valida
     private void validarDatosDevolucion(PedidoDTO pedidoDTO, MaterialDTO materialDTO, String motivo, String condiciones, int cantidad) throws NegocioException {
         if(pedidoDTO == null){
             throw new NegocioException("No hay un pedido seleccionado.");
@@ -75,11 +70,11 @@ public class GestorDevolucion {
         DetallePedidoDTO detalle = buscarDetalle(pedidoDTO, materialDTO.getIdMaterial());
         if(detalle == null){
             throw new NegocioException("El material " + materialDTO.getNombre()
-                    + " no pertenece al pedido " + pedidoDTO.getIdPedido() + ".");
+                    + " no pertenece al pedido " + pedidoDTO.getIdPedido());
         }
         if(cantidad > detalle.getCantidad()){
             throw new NegocioException("No se pueden devolver " + cantidad + " unidades de "
-                    + materialDTO.getNombre() + "; en el pedido solo hay " + detalle.getCantidad() + ".");
+                    + materialDTO.getNombre() + "; en el pedido solo hay " + detalle.getCantidad());
         }
     }
 
