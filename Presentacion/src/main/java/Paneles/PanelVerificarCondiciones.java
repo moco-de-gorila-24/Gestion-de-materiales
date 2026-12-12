@@ -104,11 +104,6 @@ public class PanelVerificarCondiciones extends JPanel {
                         JOptionPane.showMessageDialog(null, "Ambos campos son obligatorios", "campos", JOptionPane.INFORMATION_MESSAGE);
                         return;
                     }
-                    else if (!txtCondicion.getText().equalsIgnoreCase("intacto") || txtCondicion.getText().equalsIgnoreCase("sellado")) {
-                        JOptionPane.showMessageDialog(null, "No se puede realizar la devolucion debido a que no cumple con las condiciones necesareas", "campos", JOptionPane.INFORMATION_MESSAGE);
-                        return;
-                    }
-
                     String motivo = cmbMotivo.getSelectedItem().toString();
                     if (!navegador.devolverMaterial(getDetalle().getMaterial(), motivo, txtCondicion.getText(), Integer.parseInt(txtCantidad.getText()))) {
                         JOptionPane.showMessageDialog(null, "Su devolucion fue aceptada pero se mandara a mermas");
