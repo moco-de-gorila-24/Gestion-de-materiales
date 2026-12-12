@@ -547,24 +547,29 @@ public class Navegador {
 
     public void mostrarPanelMaterialesDevolver(int idMaterial){
         if(panelMaterialesDevolver == null){
-            panelMaterialesDevolver = new PanelMaterialesDevolver(this);
+            panelMaterialesDevolver = new PanelMaterialesDevolver(this, idMaterial);
+        } else {
+            panelMaterialesDevolver.cargarPedido(idMaterial);
         }
         cambiarPanel(panelMaterialesDevolver);
-        panelMaterialesDevolver.cargarPedido(idMaterial);
     }
 
     public void mostrarPanelMaterialesDevolver(){
         if(panelMaterialesDevolver == null){
             panelMaterialesDevolver = new PanelMaterialesDevolver(this);
+        } else {
+            // recargar para que se vean las cantidades actualizadas despues de una devolucion
+            panelMaterialesDevolver.cargarPedido(panelMaterialesDevolver.getIdPedidoActual());
         }
         cambiarPanel(panelMaterialesDevolver);
     }
 
-    public void mostrarPanelVerificarCondiciones(DetallePedidoDTO detalle) {
+    public void mostrarPanelVerificarCondiciones(PedidoDTO pedidoDTO, MaterialDTO materialDTO) {
         if (panelVerificarCondiciones == null) {
             panelVerificarCondiciones = new PanelVerificarCondiciones(this);
         }
-        panelVerificarCondiciones.setDetalle(detalle);
+        panelVerificarCondiciones.setDetalle(pedidoDTO);
+        panelVerificarCondiciones.setMaterialDTO(materialDTO);
         cambiarPanel(panelVerificarCondiciones);
     }
 
@@ -580,8 +585,8 @@ public class Navegador {
         panelMaterialesDevolver.setIdPedidoActual(num);
     }
 
-    public boolean devolverMaterial(MaterialDTO material ,String motivo, String condicion, int cantidad){
-        return subsistemaDevolucion.devolverMaterial(material,motivo, condicion, cantidad);
+    public boolean devolverMaterial(PedidoDTO pedidoDTO,MaterialDTO material ,String motivo, String condicion, int cantidad){
+        return subsistemaDevolucion.devolverMaterial(pedidoDTO,material,motivo, condicion, cantidad);
     }
 
 }

@@ -15,4 +15,6 @@ public interface IPedidoBO {
     PedidoDTO guardarPedido(PedidoDTO pedido) throws NegocioException;
 
     PedidoDTO buscarPedido(int idPedido) throws NegocioException;
+
+    boolean restarCantidadMaterial(PedidoDTO pedido,int idMaterial, int cantidad);
 }

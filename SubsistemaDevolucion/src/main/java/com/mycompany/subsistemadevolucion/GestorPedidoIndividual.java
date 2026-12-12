@@ -1,5 +1,7 @@
 package com.mycompany.subsistemadevolucion;
 
+import excepciones.NegocioException;
+import excepciones.PersistenciaException;
 import dtos.DetallePedidoDTO;
 import dtos.MaterialDTO;
 import dtos.PedidoDTO;
@@ -11,7 +13,7 @@ import objetosNegocio.PedidoBO;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
+
 import java.util.List;
 
 public class GestorPedidoIndividual {
@@ -23,15 +25,24 @@ public class GestorPedidoIndividual {
         materialBO = MaterialBO.getInstance();
     }
 
-    public PedidoDTO buscarPedido(int idPedido){
-        if(idPedido < 0){
-            return null;
+    public PedidoDTO buscarPedido(int idPedido) throws NegocioException {
+        if(idPedido <= 0){
+            throw new NegocioException("El numero de pedido debe ser mayor a 0.");
         }
 
-        PedidoDTO pedido = pedidoBO.buscarPedido(idPedido);
+        PedidoDTO pedido;
+        try {
+            pedido = pedidoBO.buscarPedido(idPedido);
+        } catch (PersistenciaException e) {
+            throw new NegocioException("No se pudo consultar el pedido: " + e.getMessage());
+        }
 
         if(pedido == null){
-            return null;
+            throw new NegocioException("El pedido " + idPedido + " no fue encontrado.");
+        }
+
+        if(pedido.getFecha() == null){
+            throw new NegocioException("El pedido " + idPedido + " no tiene fecha de compra registrada.");
         }
 
         LocalDate compra = pedido.getFecha().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -39,11 +50,12 @@ public class GestorPedidoIndividual {
         long dias = ChronoUnit.DAYS.between(compra, hoy);
 
         if(dias > 15){
-            return null;
+            throw new NegocioException("El pedido " + idPedido + " tiene " + dias
+                    + " dias de antiguedad; solo se aceptan devoluciones dentro de 15 dias.");
         }
 
-        if(pedido.getEstado().trim().equalsIgnoreCase("devuelto")){
-            return null;
+        if(pedido.getEstado() != null && pedido.getEstado().trim().equalsIgnoreCase("devuelto")){
+            throw new NegocioException("El pedido " + idPedido + " ya fue devuelto.");
         }
 
         return pedido;
@@ -53,8 +65,13 @@ public class GestorPedidoIndividual {
         return null;
     }
 
-    public List<DetallePedidoDTO> cargarMateriale(PedidoDTO pedido){
-
+    public List<DetallePedidoDTO> cargarMateriale(PedidoDTO pedido) throws NegocioException {
+        if(pedido == null){
+            throw new NegocioException("No hay un pedido seleccionado.");
+        }
+        if(pedido.getDetalles() == null || pedido.getDetalles().isEmpty()){
+            throw new NegocioException("El pedido " + pedido.getIdPedido() + " no tiene materiales.");
+        }
         return pedido.getDetalles();
     }
 

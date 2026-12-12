@@ -53,4 +53,14 @@ public class PedidoBO implements IPedidoBO {
         }
     }
 
+    @Override
+    public boolean restarCantidadMaterial(PedidoDTO pedido, int idMaterial, int cantidad) {
+        try{
+            Pedido pedidoEntity = PedidoAdaptador.covertirAEntidad(pedido);
+            return pedidoDAO.restarCantidad(pedidoEntity, idMaterial, cantidad);
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
+    }
+
 }

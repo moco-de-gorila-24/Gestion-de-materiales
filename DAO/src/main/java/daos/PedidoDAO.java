@@ -43,4 +43,9 @@ public class PedidoDAO implements IPedidoDAO {
         return pedido;
     }
 
+    @Override
+    public boolean restarCantidad(Pedido pedido, int idMaterial, int cantidad) {
+        return Almacen.restarCantidadMaterialPedido( pedido, idMaterial, cantidad);
+    }
+
 }

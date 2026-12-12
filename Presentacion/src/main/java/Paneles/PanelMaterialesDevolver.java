@@ -1,8 +1,10 @@
 package Paneles;
 
+import Entidades.DetallePedido;
 import control.Navegador;
 import dtos.DetallePedidoDTO;
 import dtos.PedidoDTO;
+import excepciones.NegocioException;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -20,7 +22,8 @@ import javax.swing.table.JTableHeader;
 public class PanelMaterialesDevolver extends JPanel {
     private int idPedidoActual = 0;
     private final Navegador navegador;
-    private java.util.List<DetallePedidoDTO> detalles = new ArrayList<>();
+    private PedidoDTO pedido;
+    private List<DetallePedidoDTO> detalles;
 
 
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
@@ -35,8 +38,7 @@ public class PanelMaterialesDevolver extends JPanel {
     private final JTable tabla;
     private final JButton btnRegresar = new JButton("regresar");
 
-    public PanelMaterialesDevolver(Navegador navegador) {
-
+    public PanelMaterialesDevolver(Navegador navegador, int idPedido) {
         this.navegador = navegador;
         modelo = new DefaultTableModel(COLUMNAS, 0) {
             @Override
@@ -50,7 +52,25 @@ public class PanelMaterialesDevolver extends JPanel {
             }
         };
         tabla = new JTable(modelo);
+        cargarPedido(idPedido);
 
+        initComponents();
+    }
+
+    public PanelMaterialesDevolver(Navegador navegador){
+        this.navegador = navegador;
+        modelo = new DefaultTableModel(COLUMNAS, 0) {
+            @Override
+            public Class<?> getColumnClass(int columna) {
+                return columna == COL_ACEPTAR ? Boolean.class : String.class;
+            }
+
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return columna == COL_ACEPTAR;
+            }
+        };
+        tabla = new JTable(modelo);
         initComponents();
     }
 
@@ -92,6 +112,7 @@ public class PanelMaterialesDevolver extends JPanel {
         btnRegresar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                cargarPedido(idPedidoActual);
                 navegador.mostrarPanelMenuPrincipal();
             }
         });
@@ -132,7 +153,7 @@ public class PanelMaterialesDevolver extends JPanel {
         celdaRenderer.setBorder(BorderFactory.createEmptyBorder(5, 5, 0, 0));
         tabla.setDefaultRenderer(String.class, celdaRenderer);
 
-        agregarFila("Domicilio", "Cemento", "10", "sacos", "$50.00", "$500.00");
+        //agregarFila("Domicilio", "Cemento", "10", "sacos", "$50.00", "$500.00"); fila de prueba, me sacaba de onda por que cuando regresaba del panel siguiente se borraba sola por eso la comento
         modelo.addTableModelListener(new TableModelListener() {
             @Override
             public void tableChanged(TableModelEvent e) {
@@ -143,7 +164,7 @@ public class PanelMaterialesDevolver extends JPanel {
                     if (marcado) {
                         DetallePedidoDTO seleccionado = getDetalleSeleccionado(fila);
                         modelo.setValueAt(false, fila, COL_ACEPTAR);
-                        navegador.mostrarPanelVerificarCondiciones(seleccionado);
+                        navegador.mostrarPanelVerificarCondiciones(pedido, seleccionado.getMaterial());
                         System.out.println(seleccionado.getMaterial().getNombre());
                     }
                 }
@@ -153,19 +174,16 @@ public class PanelMaterialesDevolver extends JPanel {
 
     public void cargarPedido(int idPedido) {
         this.idPedidoActual = idPedido;
-        detalles = new ArrayList<>();
+
         limpiarTabla();
-
-        PedidoDTO pedido = navegador.buscarPedido(idPedido);
-
-        detalles = pedido.getDetalles();
-        if (pedido == null) {
-            JOptionPane.showMessageDialog(this, "El pedido no fue encontrado",
-                    "Pedido no encontrado", JOptionPane.ERROR_MESSAGE);
+        try {
+            this.pedido = navegador.buscarPedido(idPedido);
+            detalles = navegador.cargarMaterialesPedido(pedido);
+        } catch (NegocioException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Pedido no valido para devolucion", JOptionPane.ERROR_MESSAGE);
             return;
         }
-
-        navegador.cargarMaterialesPedido(pedido);
 
         for (var detalle : pedido.getDetalles()) {
             agregarFila(pedido.getFormaSuministro(),
@@ -187,7 +205,7 @@ public class PanelMaterialesDevolver extends JPanel {
     }
 
     public DetallePedidoDTO getDetalleSeleccionado(int fila) {
-        if (fila < 0 || fila >= detalles.size()) {
+        if (fila < 0 || fila >= pedido.getDetalles().size()) {
             return null;
         }
         return detalles.get(fila);

@@ -48,7 +48,7 @@ public class MaterialBO implements IMaterialBO {
     @Override
     public boolean sumarCantidad(MaterialDTO materialDTO, int cantidad) {
         try {
-            materialDAO.restarCantidad(MaterialAdaptador.convertirAEntidad(materialDTO), cantidad);
+            materialDAO.sumarCantidad(MaterialAdaptador.convertirAEntidad(materialDTO), cantidad);
             return true;
         } catch (PersistenciaException e) {
             throw new NegocioException(e.getMessage());

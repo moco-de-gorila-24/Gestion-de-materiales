@@ -14,4 +14,5 @@ import excepciones.PersistenciaException;
 public interface IPedidoDAO {
     Pedido guardarPedido(Pedido pedido)throws PersistenciaException;
     Pedido buscarPedido(int numPedido)throws PersistenciaException;
+    boolean restarCantidad(Pedido pedido, int idMaterial, int cantidad);
 }

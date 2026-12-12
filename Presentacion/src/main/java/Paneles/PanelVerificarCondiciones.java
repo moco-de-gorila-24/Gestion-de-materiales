@@ -3,19 +3,21 @@ package Paneles;
 import control.Navegador;
 import dtos.DetallePedidoDTO;
 import dtos.MaterialDTO;
+import dtos.PedidoDTO;
+import excepciones.NegocioException;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
 public class PanelVerificarCondiciones extends JPanel {
     private final Navegador navegador;
-    private static DetallePedidoDTO detalle;
+    private static PedidoDTO pedido;
+    private static MaterialDTO materialDTO;
 
     private static final Color FONDO = new Color(0x73, 0x73, 0x73);
     private static final Color TEXTO = new Color(0x1E, 0x1E, 0x1E);
@@ -105,16 +107,24 @@ public class PanelVerificarCondiciones extends JPanel {
                         return;
                     }
                     String motivo = cmbMotivo.getSelectedItem().toString();
-                    if (!navegador.devolverMaterial(getDetalle().getMaterial(), motivo, txtCondicion.getText(), Integer.parseInt(txtCantidad.getText()))) {
-                        JOptionPane.showMessageDialog(null, "Su devolucion fue aceptada pero se mandara a mermas");
+                    if (!navegador.devolverMaterial(pedido, materialDTO, motivo, txtCondicion.getText(), Integer.parseInt(txtCantidad.getText()))) {
+                        JOptionPane.showMessageDialog(null, "Su devolucion fue aceptada pero se mandara a mermas", "", JOptionPane.INFORMATION_MESSAGE);
+                        txtCantidad.setText("");
+                        txtCondicion.setText("");
                     }
                     else {
-                        JOptionPane.showConfirmDialog(null, "Su devolucion se realizo con exito");
+                        JOptionPane.showMessageDialog(null, "Su devolucion se realizo con exito", "", JOptionPane.INFORMATION_MESSAGE);
+                        txtCantidad.setText("");
+                        txtCondicion.setText("");
                     }
+                    txtCondicion.setText("");
 
                 }
-                catch(InputMismatchException I){
-                    JOptionPane.showMessageDialog(null, "En el apartado de cantidad debe ingresar numeros enteros y en condicion una condicion valida como 'intacto' o 'sellado' ", "campos", JOptionPane.INFORMATION_MESSAGE);
+                catch(NumberFormatException n){
+                    JOptionPane.showMessageDialog(null, "En el apartado de cantidad debe ingresar numeros enteros y en condicion una condicion valida como 'intacto' o 'sellado' ", "campos", JOptionPane.ERROR_MESSAGE);
+                }
+                catch(NegocioException ne){
+                    JOptionPane.showMessageDialog(null, ne.getMessage(), "No se pudo realizar la devolucion", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });
@@ -181,12 +191,20 @@ public class PanelVerificarCondiciones extends JPanel {
         return cmbMotivo.getSelectedIndex() == 0 ? null : (String) cmbMotivo.getSelectedItem();
     }
 
-    public DetallePedidoDTO getDetalle() {
-        return detalle;
+    public PedidoDTO getPedido() {
+        return pedido;
     }
 
-    public void setDetalle(DetallePedidoDTO detalleActual) {
-        this.detalle = detalleActual;
+    public void setDetalle(PedidoDTO pedidoDTO) {
+        this.pedido = pedidoDTO;
+    }
+
+    public static void setMaterialDTO(MaterialDTO materialDTO) {
+        PanelVerificarCondiciones.materialDTO = materialDTO;
+    }
+
+    public static MaterialDTO getMaterialDTO() {
+        return materialDTO;
     }
 
     public String getCondicion() {

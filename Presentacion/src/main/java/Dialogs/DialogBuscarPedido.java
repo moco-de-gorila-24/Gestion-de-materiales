@@ -2,6 +2,7 @@ package Dialogs;
 
 import control.Navegador;
 import dtos.PedidoDTO;
+import excepciones.NegocioException;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -102,6 +103,9 @@ public class DialogBuscarPedido extends JDialog {
                 }
                 catch(NumberFormatException n){
                     JOptionPane.showMessageDialog(null, "Debe ingresar solo numeros" + n.getMessage(), "comprobar formato", JOptionPane.ERROR_MESSAGE);
+                }
+                catch(NegocioException ne){
+                    JOptionPane.showMessageDialog(null, ne.getMessage(), "Pedido no valido para devolucion", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

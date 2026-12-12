@@ -224,6 +224,40 @@ public class Almacen {
         devoluciones.add(devolucion);
         return null;
     }
+
+    public static boolean restarCantidadMaterialPedido(Pedido pedidoRecibido, int idMaterial, int cantidad){
+        Pedido pedido = buscarPedido(pedidoRecibido.getIdPedido());
+        if (pedido == null) {
+            return false;
+        }
+
+        for (int i = 0; i < pedido.getDetalles().size(); i++) {
+            if(pedido.getDetalles().get(i).getMaterial().getIdMaterial() == idMaterial){
+                int cantiadOriginal = pedido.getDetalles().get(i).getCantidad();
+
+                if (cantidad > cantiadOriginal) {
+                    return false;
+                }
+
+                int cantidadFinal = cantiadOriginal - cantidad ;
+
+                pedido.getDetalles().get(i).setCantidad(cantidadFinal);
+
+            }
+        }
+
+        int materialesDevueltos = 0;
+        for (int i = 0; i < pedido.getDetalles().size(); i++) {
+            if (pedido.getDetalles().get(i).getCantidad() == 0) {
+                materialesDevueltos++;
+            }
+            if(materialesDevueltos == pedido.getDetalles().size()){
+                pedido.setEstado("devuelto");
+            }
+        }
+
+        return true;
+    }
 }
     
    // public static boolean guardarSolicitudReposicion(SolicitudReposicionDTO solicitud) {

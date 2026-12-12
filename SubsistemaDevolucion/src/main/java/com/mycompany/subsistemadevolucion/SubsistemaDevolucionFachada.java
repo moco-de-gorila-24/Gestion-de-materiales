@@ -5,6 +5,8 @@ import dtos.DetallePedidoDTO;
 import dtos.MaterialDTO;
 import dtos.PedidoDTO;
 
+import excepciones.NegocioException;
+
 import java.util.List;
 
 public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
@@ -17,17 +19,17 @@ public class SubsistemaDevolucionFachada implements ISubsistemaDevolucion {
     }
 
     @Override
-    public boolean devolverMaterial(MaterialDTO materialDTO, String motivo, String condicion, int cantidad) {
-        return gestorDevolucion.validarMotivoYCondicion(materialDTO, motivo, condicion, cantidad);
+    public boolean devolverMaterial(PedidoDTO pedidoDTO,MaterialDTO materialDTO, String motivo, String condicion, int cantidad) throws NegocioException {
+        return gestorDevolucion.validarMotivoYCondicion(pedidoDTO, materialDTO, motivo, condicion, cantidad);
     }
 
     @Override
-    public PedidoDTO buscarPedido(int idPedido) {
+    public PedidoDTO buscarPedido(int idPedido) throws NegocioException {
         return gestorPedido.buscarPedido(idPedido);
     }
 
     @Override
-    public List<DetallePedidoDTO> cargarMateriales(PedidoDTO pedidoDTO) {
+    public List<DetallePedidoDTO> cargarMateriales(PedidoDTO pedidoDTO) throws NegocioException {
         return gestorPedido.cargarMateriale(pedidoDTO);
     }
 }
