@@ -11,8 +11,6 @@ public interface ISubsistemaDevolucion {
 
     public PedidoDTO buscarPedido(int num);
 
-    public boolean capturarMotivoYCondiciones(String motivo, String condiciones);
-
     public List<DetallePedidoDTO> cargarMateriales(PedidoDTO pedidoDTO);
 
 }

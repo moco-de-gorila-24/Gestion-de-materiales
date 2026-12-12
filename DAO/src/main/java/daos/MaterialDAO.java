@@ -71,6 +71,16 @@ public class MaterialDAO implements IMaterialDAO {
     }
 
     @Override
+    public void sumarCantidad(Material material, int cantidad) {
+        Material materialConsultado = Almacen.buscarMaterialPorId(material.getIdMaterial());
+
+        if(cantidad <= 0) {
+            throw new PersistenciaException("cantidad invalida.");
+        }
+        materialConsultado.setCantidadDisponible(materialConsultado.getCantidadDisponible() + cantidad);
+    }
+
+    @Override
     public Material consultarMaterialPorId(int idMaterial) throws PersistenciaException {
         Material materialConsultado = Almacen.buscarMaterialPorId(idMaterial);
 

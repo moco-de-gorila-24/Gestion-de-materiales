@@ -44,8 +44,18 @@ public class MaterialBO implements IMaterialBO {
             throw new NegocioException(e.getMessage());
         }    
     }
-    
-     /**
+
+    @Override
+    public boolean sumarCantidad(MaterialDTO materialDTO, int cantidad) {
+        try {
+            materialDAO.restarCantidad(MaterialAdaptador.convertirAEntidad(materialDTO), cantidad);
+            return true;
+        } catch (PersistenciaException e) {
+            throw new NegocioException(e.getMessage());
+        }
+    }
+
+    /**
      * Obtiene un material mediante su nombre.
      * 
      * @return el material que coincida con el nombre buscado.

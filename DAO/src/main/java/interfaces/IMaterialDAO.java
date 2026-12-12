@@ -18,4 +18,5 @@ public interface IMaterialDAO {
     List<Material> consultarMateriales() throws PersistenciaException;
     Material consultarMaterialPorId(int idMaterial) throws PersistenciaException;
     void restarCantidad(Material material, int cantidad) throws PersistenciaException;
+    void sumarCantidad(Material material, int cantidad);
 }

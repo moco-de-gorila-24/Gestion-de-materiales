@@ -14,6 +14,7 @@ import java.util.List;
  */
 public interface IMaterialBO {
     boolean restarCantidad(MaterialDTO material, int cantidad);
+    boolean sumarCantidad(MaterialDTO materialDTO, int cantidad);
     List<MaterialDTO> consultarMaterial(String nombre);
     List<MaterialDTO> consultarMateriales();
     int obtenerCantidadMaterial(MaterialDTO material) throws NegocioException;
